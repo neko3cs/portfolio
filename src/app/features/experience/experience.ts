@@ -37,13 +37,13 @@ export class Experience {
   experiences: ExperienceItem[] = [
     {
       period: '2019.04 — PRESENT',
-      organization: 'R社',
+      organization: '企業2',
       content: 'X(旧Twitter)にてスカウト採用。要件定義、設計、実装、テスト、運用保守を担当する。',
       techStack: ['C#', '.NET', 'WPF', 'ASP.NET Core', 'SQL Server', 'Windows Server', 'PowerShell', 'Azure', 'AWS', 'Git']
     },
     {
       period: '2017.04 — 2019.03',
-      organization: 'I社',
+      organization: '企業1',
       content: '新卒採用。実装、テストを担当する。',
       techStack: ['C#', '.NET Framework', 'ASP.NET', 'AngularJS', 'SQL Server', 'Azure', 'VSS']
     },
