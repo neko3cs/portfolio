@@ -7,9 +7,9 @@ import { SkillCategory } from './skill-category';
   template: `
     <section class="apple-section reveal" id="skills">
       <h2 class="apple-heading-m mb-20 text-center">Skills.</h2>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
         @for (category of skillCategories; track category.title) {
-          <div class="apple-card p-8 flex flex-col items-center text-center group">
+          <div class="apple-card p-5 md:p-8 flex flex-col items-center text-center group">
             <h3
               class="text-xs uppercase tracking-[0.2em] font-bold text-text-sub mb-6 group-hover:text-accent transition-colors"
             >
@@ -17,7 +17,8 @@ import { SkillCategory } from './skill-category';
             </h3>
             <ul class="space-y-2">
               @for (skill of category.skills; track skill) {
-                <li class="text-lg font-semibold tracking-tight">{{ skill }}</li>
+                <!-- 「/」の直後で折り返せるようにする（狭い画面で長い名前がはみ出さないように） -->
+                <li class="text-lg font-semibold tracking-tight">@for (part of skill.split('/'); track $index) {@if (!$first) {/<wbr />}{{ part }}}</li>
               }
             </ul>
           </div>
@@ -37,5 +38,9 @@ export class Skills {
     { title: 'Database', skills: ['SQL Server', 'PostgreSQL', 'SQLite'] },
     { title: 'Tool', skills: ['git', 'Docker', 'pnpm'] },
     { title: 'Cloud', skills: ['Azure', 'Google Cloud', 'Cloudflare'] },
+    {
+      title: 'AI',
+      skills: ['Claude/Claude Code', 'Gemini/Antigravity', 'ChatGPT/Codex', 'GitHub Copilot'],
+    },
   ];
 }
