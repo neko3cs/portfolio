@@ -5,11 +5,11 @@ import { ExperienceItem } from './experience-item';
   selector: 'app-experience',
   imports: [],
   template: `
-    <section class="apple-section reveal" id="experience">
-      <h2 class="apple-heading-m mb-20 text-center">Experience.</h2>
+    <section class="apple-section" id="experience">
+      <h2 class="apple-heading-m mb-20 text-center reveal scroll-parallax" data-parallax="24">Experience.</h2>
       <div class="space-y-12">
         @for (exp of experiences; track exp.period) {
-          <div class="apple-card p-12">
+          <div class="apple-card p-12 reveal scroll-parallax" data-parallax="16">
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
               <div class="max-w-xl">
                 <p class="text-sm font-bold text-accent mb-2 tracking-widest uppercase">{{ exp.period }}</p>

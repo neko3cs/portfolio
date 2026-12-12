@@ -5,11 +5,14 @@ import { ProductItem } from './product-item';
   selector: 'app-products',
   imports: [],
   template: `
-    <section class="apple-section reveal" id="products">
-      <h2 class="apple-heading-m mb-16 text-center">Products.</h2>
+    <section class="apple-section" id="products">
+      <h2 class="apple-heading-m mb-16 text-center reveal scroll-parallax" data-parallax="24">Products.</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         @for (product of productList; track product.name) {
-          <div class="apple-card group p-12 flex flex-col items-center text-center">
+          <div
+            class="apple-card group p-12 flex flex-col items-center text-center reveal scroll-parallax"
+            [attr.data-parallax]="$index % 2 === 0 ? 12 : 20"
+          >
             <h3 class="text-4xl font-bold mb-4 tracking-tighter">{{ product.name }}</h3>
             <p class="text-xl text-text-sub mb-8 max-w-sm">
               {{ product.description }}
