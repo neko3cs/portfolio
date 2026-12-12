@@ -5,9 +5,9 @@ import { SocialLink } from './social-link';
   selector: 'app-contact',
   imports: [],
   template: `
-    <section class="apple-section reveal" id="contact">
-      <h2 class="apple-heading-m mb-16 text-center">Contact.</h2>
-      <div class="apple-card bg-white p-12 md:p-20 text-center">
+    <section class="apple-section" id="contact">
+      <h2 class="apple-heading-m mb-16 text-center reveal scroll-parallax" data-parallax="24">Contact.</h2>
+      <div class="apple-card bg-white p-12 md:p-20 text-center reveal scroll-parallax" data-parallax="14">
         <p class="text-xl md:text-2xl font-medium text-text-main mb-12 max-w-2xl mx-auto leading-relaxed">
           各プラットフォームで活動しています。<br class="hidden md:block">お気軽にご連絡ください。
         </p>

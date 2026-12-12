@@ -5,11 +5,14 @@ import { SkillCategory } from './skill-category';
   selector: 'app-skills',
   imports: [],
   template: `
-    <section class="apple-section reveal" id="skills">
-      <h2 class="apple-heading-m mb-20 text-center">Skills.</h2>
+    <section class="apple-section" id="skills">
+      <h2 class="apple-heading-m mb-20 text-center reveal scroll-parallax" data-parallax="24">Skills.</h2>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
         @for (category of skillCategories; track category.title) {
-          <div class="apple-card p-5 md:p-8 flex flex-col items-center text-center group">
+          <div
+            class="apple-card p-5 md:p-8 flex flex-col items-center text-center group reveal scroll-parallax"
+            [attr.data-parallax]="$index % 3 === 1 ? 20 : 12"
+          >
             <h3
               class="text-xs uppercase tracking-[0.2em] font-bold text-text-sub mb-6 group-hover:text-accent transition-colors"
             >
