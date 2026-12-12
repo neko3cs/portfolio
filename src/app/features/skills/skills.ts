@@ -7,7 +7,7 @@ import { SkillCategory } from './skill-category';
   template: `
     <section class="apple-section" id="skills">
       <h2 class="apple-heading-m mb-20 text-center reveal scroll-parallax" data-parallax="24">Skills.</h2>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         @for (category of skillCategories; track category.title) {
           <div
             class="apple-card p-5 md:p-8 flex flex-col items-center text-center group reveal scroll-parallax"
