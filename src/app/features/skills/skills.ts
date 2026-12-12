@@ -36,10 +36,13 @@ export class Skills {
     { title: 'Language', skills: ['TypeScript', 'C++', 'C#', 'zsh', 'pwsh'] },
     {
       title: 'Framework',
-      skills: ['Angular', 'React', 'Node.js', 'Vite', 'Electron', '.NET', 'TailwindCSS'],
+      skills: ['Angular', 'React', 'Node.js', 'Vite', '.NET'],
     },
     { title: 'Database', skills: ['SQL Server', 'PostgreSQL', 'SQLite'] },
-    { title: 'Tool', skills: ['git', 'Docker', 'pnpm'] },
+    {
+      title: 'Tool',
+      skills: ['git', 'Docker', 'pnpm', 'NeoVim', 'Visual Studio', 'Visual Studio Code', 'Make', 'CMake', 'uv'],
+    },
     { title: 'Cloud', skills: ['Azure', 'Google Cloud', 'Cloudflare'] },
     {
       title: 'AI',
