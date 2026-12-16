@@ -33,7 +33,7 @@ import { SkillCategory } from './skill-category';
 })
 export class Skills {
   skillCategories: SkillCategory[] = [
-    { title: 'Language', skills: ['TypeScript', 'C++', 'C#', 'zsh', 'pwsh'] },
+    { title: 'Language', skills: ['TypeScript', 'C++', 'C#', 'Python', 'zsh', 'pwsh'] },
     {
       title: 'Framework',
       skills: ['Angular', 'React', 'Node.js', 'Vite', '.NET'],
