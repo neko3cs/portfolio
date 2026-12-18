@@ -46,7 +46,13 @@ export class Skills {
     { title: 'Cloud', skills: ['Azure', 'Google Cloud', 'Cloudflare'] },
     {
       title: 'AI',
-      skills: ['Claude/Claude Code', 'Gemini/Antigravity', 'ChatGPT/Codex', 'GitHub Copilot'],
+      skills: [
+        'Claude/Claude Code',
+        'Gemini/Antigravity',
+        'ChatGPT/Codex',
+        'Grok/Grok Build',
+        'GitHub Copilot',
+      ],
     },
   ];
 }
