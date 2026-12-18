@@ -27,7 +27,6 @@ export class Contact {
   socialLinks: SocialLink[] = [
     { name: 'X', url: 'https://x.com/neko3cs' },
     { name: 'GitHub', url: 'https://github.com/neko3cs' },
-    { name: 'Gitty', url: 'https://gitty-code.com/user/neko3cs' },
     { name: 'Blog', url: 'https://blog.neko3cs.net' },
     { name: 'Zenn', url: 'https://zenn.dev/neko3cs' },
     { name: 'Stack Overflow', url: 'https://ja.stackoverflow.com/users/37413/neko3cs' },
