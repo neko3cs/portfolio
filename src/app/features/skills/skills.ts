@@ -36,7 +36,7 @@ export class Skills {
     { title: 'Language', skills: ['TypeScript', 'C++', 'C#', 'Python', 'zsh', 'pwsh'] },
     {
       title: 'Framework',
-      skills: ['Angular', 'React', 'Node.js', 'Vite', '.NET'],
+      skills: ['Angular', 'React', 'Node.js', 'Vite', 'Vitest', '.NET', 'xUnit'],
     },
     { title: 'Database', skills: ['SQL Server', 'PostgreSQL', 'SQLite'] },
     {
