@@ -36,7 +36,7 @@ export class Skills {
     { title: 'Language', skills: ['TypeScript', 'C++', 'C#', 'Python', 'zsh', 'pwsh'] },
     {
       title: 'Framework',
-      skills: ['Angular', 'React', 'Node.js', 'Vite', '.NET'],
+      skills: ['Angular', 'React', 'Node.js', 'Vite', 'Vitest', '.NET', 'xUnit'],
     },
     { title: 'Database', skills: ['SQL Server', 'PostgreSQL', 'SQLite'] },
     {
@@ -46,7 +46,13 @@ export class Skills {
     { title: 'Cloud', skills: ['Azure', 'Google Cloud', 'Cloudflare'] },
     {
       title: 'AI',
-      skills: ['Claude/Claude Code', 'Gemini/Antigravity', 'ChatGPT/Codex', 'GitHub Copilot'],
+      skills: [
+        'Claude/Claude Code',
+        'Gemini/Antigravity',
+        'ChatGPT/Codex',
+        'Grok/Grok Build',
+        'GitHub Copilot',
+      ],
     },
   ];
 }
