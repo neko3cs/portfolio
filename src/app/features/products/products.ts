@@ -36,6 +36,7 @@ export class Products {
     { name: 'dev-process-kit', description: 'AIコーディングエージェント向けの開発プロセススキル集。要件定義から受入テストまで。', url: 'https://github.com/neko3cs/dev-process-kit' },
     { name: 'dnzip', description: '.NET製のzipツール。パフォーマンスと信頼性を両立。', url: 'https://github.com/neko3cs/dnzip' },
     { name: 'FP-Studio', description: 'IFPUG準拠なFP見積アプリ。精緻なプロジェクト管理のために。', url: 'https://github.com/neko3cs/FP-Studio' },
+    { name: 'ngx-fluentui-angular', description: 'Fluent 2準拠のAngular向けUIコンポーネントライブラリ。SignalsとZonelessに対応。', url: 'https://github.com/neko3cs/ngx-fluentui-angular' },
     { name: 'umalog', description: '競馬メモアプリです。予想や馬券情報のメモが出来ます。', url: 'https://github.com/neko3cs/umalog' }
   ];
 }
