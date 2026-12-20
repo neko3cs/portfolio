@@ -23,6 +23,14 @@ Web フロントエンドとエンタープライズソフトウェアの間で�
 
 開発手順や注意点は [AGENTS.md](./AGENTS.md) にまとめています。
 
+## 失ったときの作り直し（復旧）
+
+Cloudflare や GitHub の設定を失ったときの復旧手順は [docs/recovery.md](./docs/recovery.md) にまとめています。
+
+- Worker とカスタムドメイン（`portfolio.neko3cs.net`）は Wrangler（`wrangler.jsonc`）で管理しています。
+- このリポジトリの `main` ブランチ保護ルールセットは Terraform（`terraform/`）で管理しています。
+- `neko3cs.net` ゾーン共通の設定・DNS レコード・リダイレクトルールは [neko3cs/neko3csnet-infra](https://github.com/neko3cs/neko3csnet-infra) で管理しています。
+
 ## License
 
 [LICENSE](./LICENSE) を参照してください。
