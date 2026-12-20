@@ -112,6 +112,8 @@ read -rs AWS_SECRET_ACCESS_KEY && export AWS_SECRET_ACCESS_KEY
 read -rs GITHUB_TOKEN && export GITHUB_TOKEN
 ```
 
+**注意:** 3 行をまとめて貼り付けず、1 行ずつ実行してください。端末への貼り付け時に制御文字が混ざって `invalid header field value for "Authorization"` となる場合は、macOS であればクリップボードから直接読み込むと確実です（例: `export AWS_ACCESS_KEY_ID="$(pbpaste | tr -d '[:space:]')"`）。
+
 `terraform/backend.hcl` を、テンプレートから作ります（git 管理外です）。`<CLOUDFLARE_ACCOUNT_ID>` は、Cloudflare のアカウント ID に置き換えます。
 
 ```bash
@@ -184,18 +186,27 @@ pnpm deploy
 
 `pnpm deploy` はユーザーの確認を取ってから実行します。
 
-### 5.4 別のアカウントで作り直すときに書き換える場所
+### 5.4 Workers Builds（Git 連携・PR プレビュー）を再接続する
+
+`portfolio-site` は Cloudflare Workers Builds で `main` マージ時の自動デプロイと PR プレビューを行っています。Worker を作り直した場合は、人がダッシュボードで GitHub 連携を再設定します（7）。
+
+1. Cloudflare のダッシュボード → Workers & Pages → `portfolio-site` → Settings → Build（Git integration）
+2. GitHub リポジトリ `neko3cs/portfolio-site` を接続する
+3. Production branch を `main`、ビルドコマンドを `pnpm build`、デプロイコマンドを `pnpm exec wrangler deploy`（または `wrangler.jsonc` に従う設定）にし、PR プレビューを有効にする
+
+### 5.5 別のアカウントで作り直すときに書き換える場所
 
 | 変わるもの | 書き換える場所 |
 | --- | --- |
 | GitHub のオーナー | `terraform/providers.tf` の `owner`、`terraform/github_ruleset.tf` の `repository` |
 | サイトのドメイン（`portfolio.neko3cs.net`） | `wrangler.jsonc` の `routes` |
 
-### 5.5 作り直したあとの確認
+### 5.6 作り直したあとの確認
 
 1. **本番 URL が表示される。** `https://portfolio.neko3cs.net` が 200 で返り、SPA の画面が表示されること
 2. **リダイレクトが動く。** `https://neko3cs.net` と `https://www.neko3cs.net` が `https://portfolio.neko3cs.net` へ 301 リダイレクトされること（`neko3cs/neko3csnet-infra` 側で復旧）
-3. **`main` のルールセット。** `main` への直接の push（管理者からも）、強制 push、削除が止まること。PR からのマージは通ること
+3. **Workers Builds が動く。** PR 作成時に `Workers Builds: portfolio-site` が成功し、`main` マージで本番へ反映されること
+4. **`main` のルールセット。** `main` への直接の push（管理者からも）、強制 push、削除が止まること。PR からのマージは通ること
 
 ## 6. 作業完了後の後片付け
 
@@ -220,5 +231,6 @@ pnpm deploy
 - ドメインの登録先（レジストラ）での、ネームサーバーの設定
 - Cloudflare への `neko3cs.net` の追加（Add a domain）
 - Cloudflare と GitHub のログイン、2段階認証
+- Cloudflare Workers Builds と GitHub リポジトリ（`neko3cs/portfolio-site`）の連携設定
 - R2 の API トークン、GitHub の PAT、デプロイ用 API トークンの発行と失効
 - `neko3cs/neko3csnet-infra` 側が管理する設定（ゾーン共通の設定、DNS レコード、リダイレクトルール）の復旧実行判断
