@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio-site",
   "compatibility_date": "2026-11-23",
+  // 本番。Worker のカスタムドメインとして受ける（DNS のレコードは Cloudflare が管理する）。
+  // 同じ名前の DNS レコードがあると追加できない
+  "routes": [{ "pattern": "portfolio.neko3cs.net", "custom_domain": true }],
   "assets": {
     "directory": "./dist/portfolio-site/browser",
     "not_found_handling": "single-page-application"
