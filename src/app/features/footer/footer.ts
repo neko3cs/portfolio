@@ -5,9 +5,7 @@ import { Component } from '@angular/core';
   imports: [],
   template: `
     <footer class="section-container border-t border-white/5 text-center pb-12">
-      <p class="text-sm text-text-sub">
-        &copy; {{ currentYear }} neko3cs
-      </p>
+      <p class="text-sm text-text-sub">&copy; {{ currentYear }} neko3cs</p>
     </footer>
   `,
   styles: ``,
