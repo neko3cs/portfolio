@@ -21,7 +21,14 @@ Web フロントエンドとエンタープライズソフトウェアの間で�
 
 ## 開発者向け
 
-開発手順や注意点は [AGENTS.md](./AGENTS.md) にまとめています。
+`pnpm install` で依存パッケージをインストールし、`pnpm start` で開発サーバーを起動します。
+
+変更を提出する前に、次のコマンドで `src/` を確認してください。
+
+- `pnpm lint` でアプリ、SSR、テストの TypeScript を Oxlint で検査します。警告もエラーとして扱います。
+- `pnpm format:check` で TypeScript、HTML、CSS の書式を確認します。差分がある場合は `pnpm format` で Oxfmt による整形を適用します。
+
+VS Code では推奨拡張機能の Angular Language Service と Oxc を利用できます。その他の開発手順や注意点は [AGENTS.md](./AGENTS.md) にまとめています。
 
 ## 失ったときの作り直し（復旧）
 

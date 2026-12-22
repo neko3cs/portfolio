@@ -3,6 +3,7 @@
 ## Commands
 
 - `pnpm install` / `pnpm start` (dev server) / `pnpm build`
+- Run `pnpm lint` (Oxlint, warnings fail) and `pnpm format:check` (Oxfmt) before submitting changes. Use `pnpm format` to format `src/`.
 - `pnpm test` runs `ng test` (Vitest + jsdom). For the post-implementation gate, use the `test-code` skill.
 - `pnpm preview` builds and runs `wrangler dev` locally.
 - `pnpm deploy` builds and publishes to production via `wrangler deploy`. Run it only when the user asks.
