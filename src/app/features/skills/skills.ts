@@ -25,8 +25,10 @@ import { SkillCategory } from './skill-category';
                 <!-- 「/」の直後で折り返せるようにする（狭い画面で長い名前がはみ出さないように） -->
                 <li class="text-lg font-semibold tracking-tight">
                   @for (part of skill.split('/'); track $index) {
-                    @if (!$first) {
-                      /<wbr />}{{ part }}
+                    <ng-container>{{ part }}{{ $last ? '' : '/' }}</ng-container>
+                    @if (!$last) {
+                      <wbr />
+                    }
                   }
                 </li>
               }
