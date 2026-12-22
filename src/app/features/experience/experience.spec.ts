@@ -24,6 +24,10 @@ describe('Experience', () => {
     const root: HTMLElement = fixture.nativeElement;
     expect(
       Array.from(root.querySelectorAll('ol > li h3'), (heading) => heading.textContent?.trim()),
-    ).toEqual(['某工業大学 情報学部', '企業1', '企業2']);
+    ).toEqual([
+      '愛知工業大学 情報科学部メディア情報専攻',
+      '新卒で独立系SIerへ',
+      'スカウトをきっかけにメーカー系SIerへ',
+    ]);
   });
 });

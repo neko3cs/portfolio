@@ -88,7 +88,7 @@ export class Experience {
   experiences: ExperienceItem[] = [
     {
       period: '2013.04 — 2017.03',
-      organization: '某工業大学 情報学部',
+      organization: '愛知工業大学 情報科学部メディア情報専攻',
       content:
         'コンピューターの基礎から、C++によるプログラミング、ネットワーク、UI/UX、CG、Webデザイン、ゲーム開発まで幅広く学ぶ。',
       techStack: [
@@ -104,26 +104,45 @@ export class Experience {
     },
     {
       period: '2017.04 — 2019.03',
-      organization: '企業1',
-      content: '新卒で入社。実装とテストを担当。',
-      techStack: ['C#', '.NET Framework', 'ASP.NET', 'AngularJS', 'SQL Server', 'Azure', 'VSS'],
+      organization: '新卒で独立系SIerへ',
+      content:
+        '実装とテストを主担当。入社時から技術力に信頼があり、新規技術導入の検討やプロトタイプ開発を担当する。Xamarin.NETを用いたモバイルアプリ開発でAdobeソフトを契約する予算がなかったことからPowerPointで代用する機転を利かせ、高い顧客満足度を獲得する。自社とお客様共同開発のMFPメトリクスダッシュボードサイト開発にて、従来のMPAでは要件を満たせないと気づき、AngularJSの導入を上司に打診する。',
+      techStack: [
+        'C#',
+        '.NET Framework',
+        'Xamarin',
+        'ASP.NET',
+        'AngularJS',
+        'SQL Server',
+        'Azure',
+        'VSS',
+      ],
     },
     {
       period: '2019.04 — PRESENT',
-      organization: '企業2',
+      organization: 'スカウトをきっかけにメーカー系SIerへ',
       content:
-        'Twitter（現X）でのスカウトをきっかけに入社。要件定義から設計、実装、テスト、運用・保守までを担当。',
+        'Xでのスカウトをきっかけに転職。要件定義から設計、実装、テスト、運用・保守までを担当。主に金融業界大手顧客のオフィス業務システムにてDDDやクリーンアーキテクチャを経験する。次期アーキテクトとして設計や実装のPull Requestレビューや技術検討を経験中...。傍ら、プロジェクトマネージャーも少し経験。',
       techStack: [
         'C#',
         '.NET',
         'WPF',
         'ASP.NET Core',
+        'Node.js',
+        'React',
+        'Next.js',
+        'Express',
         'SQL Server',
         'Windows Server',
         'PowerShell',
         'Azure',
         'AWS',
         'Git',
+        'DDD',
+        'Clean Architecture',
+        'ChatGPT Codex',
+        'Claude Code',
+        'GitHub Copilot',
       ],
     },
   ];
