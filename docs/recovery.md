@@ -11,7 +11,7 @@ Cloudflare や GitHub の設定を失ったとき（誤って消した、アカ�
 | 範囲 | 管理するもの | 管理の場所 | 復旧の手順 |
 | --- | --- | --- | --- |
 | Wrangler | `portfolio.neko3cs.net` の Worker、Static Assets、カスタムドメイン、カスタムドメインに伴って自動で作られる DNS のレコード | `wrangler.jsonc` | 5 |
-| Terraform | `neko3cs/portfolio-site` の `main` のルールセット（`Protect main branch`） | `terraform/` | 4 |
+| Terraform | `neko3cs/portfolio` の `main` のルールセット（`Protect main branch`） | `terraform/` | 4 |
 | このリポジトリの対象外 | `neko3cs.net` のゾーン共通の設定、ルートの TXT レコード、リダイレクトのルール（`neko3cs.net`・`www.neko3cs.net` から `portfolio.neko3cs.net` へ）、`blog.neko3cs.net` | `neko3cs/neko3csnet-infra`、`neko3cs/blog` | それぞれの手順に従う。**ここでは作らない・上書きしない** |
 | 人が行う | ドメインの登録先（レジストラ）、アカウントのログインと2段階認証、トークンの発行と失効 | 手作業 | 7 |
 
@@ -24,7 +24,7 @@ Cloudflare や GitHub の設定を失ったとき（誤って消した、アカ�
 | サイトのコード、アセット | Git | `git clone` で戻る |
 | Worker の設定（`wrangler.jsonc`）、Terraform の定義（`terraform/`） | Git | 同上 |
 | 動いている Worker のバージョン | Cloudflare | バージョン履歴から戻せる（3.2） |
-| Terraform の State | Cloudflare R2（`portfolio-site/terraform.tfstate`） | 4.4 の取り込みで作り直せる |
+| Terraform の State | Cloudflare R2（`portfolio/terraform.tfstate`） | 4.4 の取り込みで作り直せる |
 
 ### シークレットの値の保管
 
@@ -70,7 +70,7 @@ git push -u origin revert-<内容>
 
 どちらかの方法で、1つ前のバージョンに戻せます。
 
-- **Cloudflare のダッシュボード:** Workers & Pages → `portfolio-site` → デプロイメント → 戻したいバージョンの「…」→ ロールバック
+- **Cloudflare のダッシュボード:** Workers & Pages → `portfolio` → デプロイメント → 戻したいバージョンの「…」→ ロールバック
 - **wrangler:** リポジトリのルートで実行します。
 
   ```bash
@@ -98,7 +98,7 @@ git push -u origin revert-<内容>
 **GitHub の Fine-grained personal access token**（ルールセットの作成用）
 
 1. GitHub の Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token
-2. Repository access: Only select repositories → `neko3cs/portfolio-site` だけ
+2. Repository access: Only select repositories → `neko3cs/portfolio` だけ
 3. Repository permissions: `Administration: Read and write`（そのほかは付けない）
 4. 有効期限は、短く（作業の日だけ）する
 
@@ -138,8 +138,8 @@ terraform -chdir=terraform apply
 State を失ったが、GitHub にはルールセットが残っているとき（`apply` すると、同名のルールセットができて衝突する）は、先に取り込みます。ID は、次で確かめます。
 
 ```bash
-gh api repos/neko3cs/portfolio-site/rulesets --jq '.[] | {id, name}'
-terraform -chdir=terraform import github_repository_ruleset.main portfolio-site:<RULESET_ID>
+gh api repos/neko3cs/portfolio/rulesets --jq '.[] | {id, name}'
+terraform -chdir=terraform import github_repository_ruleset.main portfolio:<RULESET_ID>
 terraform -chdir=terraform plan
 ```
 
@@ -188,10 +188,10 @@ pnpm deploy
 
 ### 5.4 Workers Builds（Git 連携・PR プレビュー）を再接続する
 
-`portfolio-site` は Cloudflare Workers Builds で `main` マージ時の自動デプロイと PR プレビューを行っています。Worker を作り直した場合は、人がダッシュボードで GitHub 連携を再設定します（7）。
+`portfolio` は Cloudflare Workers Builds で `main` マージ時の自動デプロイと PR プレビューを行っています。Worker を作り直した場合は、人がダッシュボードで GitHub 連携を再設定します（7）。
 
-1. Cloudflare のダッシュボード → Workers & Pages → `portfolio-site` → Settings → Build（Git integration）
-2. GitHub リポジトリ `neko3cs/portfolio-site` を接続する
+1. Cloudflare のダッシュボード → Workers & Pages → `portfolio` → Settings → Build（Git integration）
+2. GitHub リポジトリ `neko3cs/portfolio` を接続する
 3. Production branch を `main`、ビルドコマンドを `pnpm build`、デプロイコマンドを `pnpm exec wrangler deploy`（または `wrangler.jsonc` に従う設定）にし、PR プレビューを有効にする
 
 ### 5.5 別のアカウントで作り直すときに書き換える場所
@@ -205,7 +205,7 @@ pnpm deploy
 
 1. **本番 URL が表示される。** `https://portfolio.neko3cs.net` が 200 で返り、SPA の画面が表示されること
 2. **リダイレクトが動く。** `https://neko3cs.net` と `https://www.neko3cs.net` が `https://portfolio.neko3cs.net` へ 301 リダイレクトされること（`neko3cs/neko3csnet-infra` 側で復旧）
-3. **Workers Builds が動く。** PR 作成時に `Workers Builds: portfolio-site` が成功し、`main` マージで本番へ反映されること
+3. **Workers Builds が動く。** PR 作成時に `Workers Builds: portfolio` が成功し、`main` マージで本番へ反映されること
 4. **`main` のルールセット。** `main` への直接の push（管理者からも）、強制 push、削除が止まること。PR からのマージは通ること
 
 ## 6. 作業完了後の後片付け
@@ -231,6 +231,6 @@ pnpm deploy
 - ドメインの登録先（レジストラ）での、ネームサーバーの設定
 - Cloudflare への `neko3cs.net` の追加（Add a domain）
 - Cloudflare と GitHub のログイン、2段階認証
-- Cloudflare Workers Builds と GitHub リポジトリ（`neko3cs/portfolio-site`）の連携設定
+- Cloudflare Workers Builds と GitHub リポジトリ（`neko3cs/portfolio`）の連携設定
 - R2 の API トークン、GitHub の PAT、デプロイ用 API トークンの発行と失効
 - `neko3cs/neko3csnet-infra` 側が管理する設定（ゾーン共通の設定、DNS レコード、リダイレクトルール）の復旧実行判断
