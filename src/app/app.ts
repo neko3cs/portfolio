@@ -1,13 +1,20 @@
-import { Component, AfterViewInit, DestroyRef, ElementRef, inject, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  AfterViewInit,
+  DestroyRef,
+  ElementRef,
+  inject,
+  PLATFORM_ID,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Hero } from "./features/hero/hero";
-import { About } from "./features/about/about";
-import { Skills } from "./features/skills/skills";
-import { Products } from "./features/products/products";
-import { Blog } from "./features/blog/blog";
-import { Experience } from "./features/experience/experience";
-import { Contact } from "./features/contact/contact";
-import { Footer } from "./features/footer/footer";
+import { Hero } from './features/hero/hero';
+import { About } from './features/about/about';
+import { Skills } from './features/skills/skills';
+import { Products } from './features/products/products';
+import { Blog } from './features/blog/blog';
+import { Experience } from './features/experience/experience';
+import { Contact } from './features/contact/contact';
+import { Footer } from './features/footer/footer';
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 

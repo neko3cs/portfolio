@@ -6,7 +6,9 @@ import { SkillCategory } from './skill-category';
   imports: [],
   template: `
     <section class="apple-section" id="skills">
-      <h2 class="apple-heading-m mb-20 text-center reveal scroll-parallax" data-parallax="24">Skills.</h2>
+      <h2 class="apple-heading-m mb-20 text-center reveal scroll-parallax" data-parallax="24">
+        Skills.
+      </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         @for (category of skillCategories; track category.title) {
           <div
@@ -21,7 +23,14 @@ import { SkillCategory } from './skill-category';
             <ul class="space-y-2">
               @for (skill of category.skills; track skill) {
                 <!-- 「/」の直後で折り返せるようにする（狭い画面で長い名前がはみ出さないように） -->
-                <li class="text-lg font-semibold tracking-tight">@for (part of skill.split('/'); track $index) {@if (!$first) {/<wbr />}{{ part }}}</li>
+                <li class="text-lg font-semibold tracking-tight">
+                  @for (part of skill.split('/'); track $index) {
+                    <ng-container>{{ part }}{{ $last ? '' : '/' }}</ng-container>
+                    @if (!$last) {
+                      <wbr />
+                    }
+                  }
+                </li>
               }
             </ul>
           </div>
@@ -41,7 +50,17 @@ export class Skills {
     { title: 'Database', skills: ['SQL Server', 'PostgreSQL', 'SQLite'] },
     {
       title: 'Tool',
-      skills: ['git', 'Docker', 'pnpm', 'NeoVim', 'Visual Studio', 'Visual Studio Code', 'Make', 'CMake', 'uv'],
+      skills: [
+        'git',
+        'Docker',
+        'pnpm',
+        'NeoVim',
+        'Visual Studio',
+        'Visual Studio Code',
+        'Make',
+        'CMake',
+        'uv',
+      ],
     },
     { title: 'Cloud', skills: ['Azure', 'Google Cloud', 'Cloudflare'] },
     {
