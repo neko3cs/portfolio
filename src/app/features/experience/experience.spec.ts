@@ -20,6 +20,14 @@ describe('Experience', () => {
     expect(component).toBeTruthy();
   });
 
+  it('renders each entry’s technology tags in the specified order', () => {
+    const root: HTMLElement = fixture.nativeElement;
+    const tags = Array.from(root.querySelectorAll('ol > li'), (entry) =>
+      Array.from(entry.querySelectorAll('span'), (tag) => tag.textContent?.trim()),
+    );
+    expect(tags).toEqual(component.experiences.map((entry) => entry.techStack));
+  });
+
   it('shows education and employment in chronological order', () => {
     const root: HTMLElement = fixture.nativeElement;
     expect(
