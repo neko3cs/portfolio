@@ -19,4 +19,11 @@ describe('Experience', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('shows education and employment in chronological order', () => {
+    const root: HTMLElement = fixture.nativeElement;
+    expect(
+      Array.from(root.querySelectorAll('ol > li h3'), (heading) => heading.textContent?.trim()),
+    ).toEqual(['某工業大学 情報学部', '企業1', '企業2']);
+  });
 });
