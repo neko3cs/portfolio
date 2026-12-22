@@ -13,7 +13,7 @@ terraform {
   #   terraform init -backend-config=backend.hcl
   # 認証は環境変数 AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY（R2 の S3 互換 API トークン）で渡す。
   backend "s3" {
-    key    = "portfolio-site/terraform.tfstate"
+    key    = "portfolio/terraform.tfstate"
     region = "auto"
 
     skip_credentials_validation = true

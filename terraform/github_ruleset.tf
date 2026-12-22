@@ -2,7 +2,7 @@
 # 例外（bypass_actors）は置かず、管理者も PR を経由する。
 resource "github_repository_ruleset" "main" {
   name        = "Protect main branch"
-  repository  = "portfolio-site"
+  repository  = "portfolio"
   target      = "branch"
   enforcement = "active"
 

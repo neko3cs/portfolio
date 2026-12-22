@@ -10,7 +10,7 @@
 
 ## Infrastructure & Recovery
 
-- `terraform/` manages only this repository's GitHub `main` branch protection ruleset (`Protect main branch`). State is stored in Cloudflare R2 (`neko3cs-terraform-state`, key `portfolio-site/terraform.tfstate`).
+- `terraform/` manages only this repository's GitHub `main` branch protection ruleset (`Protect main branch`). State is stored in Cloudflare R2 (`neko3cs-terraform-state`, key `portfolio/terraform.tfstate`).
 - `neko3cs.net` zone-wide settings, DNS records, and Redirect Rules are managed separately in `neko3cs/neko3csnet-infra` — do not add a Cloudflare provider or manage them here.
 - For disaster recovery, Terraform commands (`init` / `plan` / `apply` / `import`), and short-lived token handling, follow `docs/recovery.md`. Never run `terraform apply` without explicit user confirmation.
 

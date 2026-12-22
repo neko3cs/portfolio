@@ -1,5 +1,5 @@
 {
-  "name": "portfolio-site",
+  "name": "portfolio",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -12,7 +12,7 @@
     "format:check": "oxfmt --check src",
     "preview": "pnpm build && wrangler dev",
     "deploy": "pnpm build && wrangler deploy",
-    "serve:ssr:portfolio-site": "node dist/portfolio-site/server/server.mjs"
+    "serve:ssr:portfolio": "node dist/portfolio/server/server.mjs"
   },
   "private": true,
   "dependencies": {
