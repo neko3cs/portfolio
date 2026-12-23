@@ -62,7 +62,7 @@ export class Products {
     {
       name: 'FP-Studio',
       description: 'IFPUG準拠なFP見積アプリ。精緻なプロジェクト管理のために。',
-      url: 'https://github.com/neko3cs/FP-Studio',
+      url: 'https://fp-studio.neko3cs.net',
     },
     {
       name: 'ngx-fluentui-angular',
@@ -72,7 +72,7 @@ export class Products {
     {
       name: 'umalog',
       description: '競馬メモアプリです。予想や馬券情報のメモが出来ます。',
-      url: 'https://github.com/neko3cs/umalog',
+      url: 'https://umalog.neko3cs.net',
     },
   ];
 }
