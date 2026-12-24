@@ -90,7 +90,7 @@ export class Experience {
       period: '2013.04 — 2017.03',
       organization: '愛知工業大学 情報科学部メディア情報専攻',
       content:
-        'コンピューターの基礎から、C++によるプログラミング、ネットワーク、UI/UX、CG、Webデザイン、ゲーム開発まで幅広く学ぶ。',
+        'コンピューターの基礎から、C++によるプログラミング、ネットワーク、UI/UX、CG、Webデザイン、ゲーム開発まで幅広く学ぶ。卒業研究ではRobocup Soccer Simulation 3Dを題材とし、最適化学習の一つである共分散行列適応進化戦略を用いたロボットの起き上がりモデル改善へ取り組む。',
       techStack: [
         'C++',
         'OpenCV',
