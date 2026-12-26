@@ -67,7 +67,7 @@ export class Products {
     {
       name: 'ngx-fluentui-angular',
       description: 'Fluent 2準拠のAngular向けUIコンポーネントライブラリ。SignalsとZonelessに対応。',
-      url: 'https://github.com/neko3cs/ngx-fluentui-angular',
+      url: 'https://ngx-fluentui-angular.neko3cs.net',
     },
     {
       name: 'umalog',
